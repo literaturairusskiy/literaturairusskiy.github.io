@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Который — семья и отношения | А2</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 25px 15px;
+  background: #f3f6f8;
+  color: #273746;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  background: #315d78;
+  color: white;
+  padding: 30px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+header h1 { margin: 0 0 8px; }
+
+.subtitle { opacity: .9; }
+
+.progress {
+  height: 9px;
+  background: #dce5eb;
+  border-radius: 10px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: #79c4a4;
+  transition: width .3s;
+}
+
+.exercise {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #2030400c;
+}
+
+.exercise h2 {
+  color: #315d78;
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.task { margin-bottom: 18px; }
+
+input, select {
+  padding: 10px;
+  border: 1px solid #bdcbd4;
+  border-radius: 7px;
+  font-size: 16px;
+  max-width: 100%;
+  background: white;
+}
+
+input[type="text"] { width: 100%; }
+
+select { min-width: 150px; }
+
+button {
+  background: #315d78;
+  color: white;
+  border: 0;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover { background: #24465d; }
+
+.feedback {
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.correct { color: #21865b; }
+.wrong { color: #c34c4c; }
+
+.result {
+  display: none;
+  background: #e4f2eb;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+  margin-top: 25px;
+}
+
+.hint {
+  color: #607786;
+  font-size: 14px;
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+@media(max-width:600px) {
+  .match-row { grid-template-columns: 1fr; gap: 4px; }
+  .exercise { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>Грамматика: сложные предложения со словом «который» · А2</h1>
+  <div class="subtitle">Лексика: Семья и отношения</div>
+  <div class="progress">
+    <div class="progress-bar" id="progress"></div>
+  </div>
+  <p id="score">Выполнено упражнений: 0 из 5</p>
+</header>
+
+<!-- УПРАЖНЕНИЕ 1 -->
+<section class="exercise" id="ex1">
+<h2>1. Соедини предложения</h2>
+<p>Выбери правильное продолжение предложения.</p>
+
+<div class="task">
+<p>1. Это моя сестра,</p>
+<select id="q1">
+<option value="">Выбери ответ</option>
+<option value="a">которая живёт в Москве.</option>
+<option value="b">которого зовут Андрей.</option>
+<option value="c">которое работает в школе.</option>
+</select>
+</div>
+
+<div class="task">
+<p>2. Это мой брат,</p>
+<select id="q2">
+<option value="">Выбери ответ</option>
+<option value="a">которая живёт в Москве.</option>
+<option value="b">которого зовут Андрей.</option>
+<option value="c">которое работает в школе.</option>
+</select>
+</div>
+
+<div class="task">
+<p>3. Это письмо,</p>
+<select id="q3">
+<option value="">Выбери ответ</option>
+<option value="a">которая живёт в Москве.</option>
+<option value="b">которого зовут Андрей.</option>
+<option value="c">которое написала моя мама.</option>
+</select>
+</div>
+
+<button onclick="check1()">Проверить</button>
+<div class="feedback" id="f1"></div>
+</section>
+
+<!-- УПРАЖНЕНИЕ 2 -->
+<section class="exercise" id="ex2">
+<h2>2. Заполни пропуски</h2>
+<p>Вставь правильную форму слова «который».</p>
+
+<div class="task">
+<p>1. У меня есть подруга, 
+<input id="q4" placeholder="..."> учится в университете.</p>
+</div>
+
+<div class="task">
+<p>2. Это мой друг, 
+<input id="q5" placeholder="..."> всегда помогает мне.</p>
+</div>
+
+<div class="task">
+<p>3. Это друзья, 
+<input id="q6" placeholder="..."> живут в Петербурге.</p>
+</div>
+
+<div class="task">
+<p>4. Это фотография, 
+<input id="q7" placeholder="..."> сделала моя сестра.</p>
+</div>
+
+<button onclick="check2()">Проверить</button>
+<div class="feedback" id="f2"></div>
+</section>
+
+<!-- УПРАЖНЕНИЕ 3 -->
+<section class="exercise" id="ex3">
+<h2>3. Сделай вопрос</h2>
+<p>Выбери правильный вопрос к выделенной информации.</p>
+
+<div class="task">
+<p>1. Это девушка, <b>которая работает с моим братом.</b></p>
+<select id="q8">
+<option value="">Выбери вопрос</option>
+<option value="a">Кто работает с твоим братом?</option>
+<option value="b">Кого работает с твоим братом?</option>
+<option value="c">Который работает с твоим братом?</option>
+</select>
+</div>
+
+<div class="task">
+<p>2. Это мужчина, <b>которого зовут Иван.</b></p>
+<select id="q9">
+<option value="">Выбери вопрос</option>
+<option value="a">Кто зовут Ивана?</option>
+<option value="b">Как зовут мужчину?</option>
+<option value="c">Какой зовут мужчину?</option>
+</select>
+</div>
+
+<div class="task">
+<p>3. Это семья, <b>которая живёт рядом с нами.</b></p>
+<select id="q10">
+<option value="">Выбери вопрос</option>
+<option value="a">Кого живёт рядом с нами?</option>
+<option value="b">Где живёт эта семья?</option>
+<option value="c">Которую живёт рядом с нами?</option>
+</select>
+</div>
+
+<button onclick="check3()">Проверить</button>
+<div class="feedback" id="f3"></div>
+</section>
+
+<!-- УПРАЖНЕНИЕ 4 -->
+<section class="exercise" id="ex4">
+<h2>4. Выбери правильную форму</h2>
+<p>Обрати внимание на род и падеж.</p>
+
+<div class="task">
+<p>1. У меня есть друг, 
+<select id="q11">
+<option value="">...</option>
+<option>которая</option>
+<option>который</option>
+<option>которое</option>
+</select> часто звонит мне.</p>
+</div>
+
+<div class="task">
+<p>2. Я знаю женщину, 
+<select id="q12">
+<option value="">...</option>
+<option>который</option>
+<option>которая</option>
+<option>которое</option>
+</select> работает с моей мамой.</p>
+</div>
+
+<div class="task">
+<p>3. Это дети, 
+<select id="q13">
+<option value="">...</option>
+<option>которые</option>
+<option>которую</option>
+<option>которое</option>
+</select> любят своих родителей.</p>
+</div>
+
+<div class="task">
+<p>4. Это человек, с 
+<select id="q14">
+<option value="">...</option>
+<option>который</option>
+<option>которым</option>
+<option>которого</option>
+</select> я познакомился вчера.</p>
+</div>
+
+<button onclick="check4()">Проверить</button>
+<div class="feedback" id="f4"></div>
+</section>
+
+<!-- УПРАЖНЕНИЕ 5 -->
+<section class="exercise" id="ex5">
+<h2>5. Закончи предложение</h2>
+<p>Выбери подходящий вариант.</p>
+
+<div class="task">
+<p>1. Моя мама — человек, ...</p>
+<select id="q15">
+<option value="">Выбери ответ</option>
+<option value="a">который всегда поддерживает меня.</option>
+<option value="b">которую всегда поддерживает меня.</option>
+<option value="c">которое всегда поддерживает меня.</option>
+</select>
+</div>
+
+<div class="task">
+<p>2. У меня есть друг, ...</p>
+<select id="q16">
+<option value="">Выбери ответ</option>
+<option value="a">с которым я часто гуляю.</option>
+<option value="b">с которая я часто гуляю.</option>
+<option value="c">с которое я часто гуляю.</option>
+</select>
+</div>
+
+<div class="task">
+<p>3. Я люблю людей, ...</p>
+<select id="q17">
+<option value="">Выбери ответ</option>
+<option value="a">который помогают другим.</option>
+<option value="b">которые помогают другим.</option>
+<option value="c">которую помогают другим.</option>
+</select>
+</div>
+
+<button onclick="check5()">Проверить</button>
+<div class="feedback" id="f5"></div>
+</section>
+
+<div class="result" id="result">
+<h2>Результаты</h2>
+<h1 id="total"></h1>
+<p id="message"></p>
+<button onclick="restart()">Пройти ещё раз</button>
+</div>
+
+</div>
+
+<script>
+const answers = {
+  1: {q1:"a",q2:"b",q3:"c"},
+  2: {q4:"которая",q5:"который",q6:"которые",q7:"которую"},
+  3: {q8:"a",q9:"b",q10:"b"},
+  4: {q11:"который",q12:"которая",q13:"которые",q14:"которым"},
+  5: {q15:"a",q16:"a",q17:"b"}
+};
+
+let completed = {};
+let points = {};
+
+function normalize(value) {
+  return value.trim().toLowerCase().replace(/ё/g,"е");
+}
+
+function checkExercise(n) {
+  const keys = Object.keys(answers[n]);
+  let correct = 0;
+  let missing = false;
+
+  keys.forEach(id => {
+    const field = document.getElementById(id);
+    const value = normalize(field.value);
+    const expected = normalize(answers[n][id]);
+
+    if (!value) missing = true;
+    if (value === expected) correct++;
+
+    field.style.borderColor = value === expected
+      ? "#21865b" : value ? "#c34c4c" : "#bdcbd4";
+  });
+
+  if (missing) {
+    document.getElementById("f"+n).innerHTML =
+      '<span class="wrong">Ответь на все вопросы!</span>';
+    return;
+  }
+
+  completed[n] = true;
+  points[n] = correct;
+
+  document.getElementById("f"+n).innerHTML =
+    '<span class="' + (correct === keys.length ? "correct":"wrong") +
+    '">Правильных ответов: ' + correct + ' из ' + keys.length +
+    '</span><br><span class="hint">Зелёный цвет — правильно, красный — ошибка.</span>';
+
+  updateProgress();
+}
+
+function check1(){checkExercise(1);}
+function check2(){checkExercise(2);}
+function check3(){checkExercise(3);}
+function check4(){checkExercise(4);}
+function check5(){checkExercise(5);}
+
+function updateProgress() {
+  const done = Object.keys(completed).length;
+  document.getElementById("score").textContent =
+    "Выполнено упражнений: " + done + " из 5";
+  document.getElementById("progress").style.width =
+    (done/5*100) + "%";
+
+  if(done === 5) {
+    const total = Object.values(points).reduce((a,b)=>a+b,0);
+    const max = Object.values(answers).reduce(
+      (sum,ex)=>sum+Object.keys(ex).length,0
+    );
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("total").textContent =
+      total + " / " + max;
+
+    document.getElementById("message").textContent =
+      total === max ? "Отличная работа! Все ответы правильные!" :
+      total >= max*0.7 ? "Хороший результат! Повтори ошибки." :
+      "Повтори формы слова «который» и попробуй ещё раз.";
+  }
+}
+
+function restart() {
+  document.querySelectorAll("input, select").forEach(el => {
+    el.value = "";
+    el.style.borderColor = "#bdcbd4";
+  });
+
+  for(let i=1;i<=5;i++){
+    document.getElementById("f"+i).innerHTML="";
+  }
+
+  completed = {};
+  points = {};
+
+  document.getElementById("result").style.display="none";
+  document.getElementById("score").textContent =
+    "Выполнено упражнений: 0 из 5";
+  document.getElementById("progress").style.width="0%";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
