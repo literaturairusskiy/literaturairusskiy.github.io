@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Путешествия — интерактивные упражнения А2</title>
+<style>
+:root{--p:#762486;--b:#07549a;--pale:#edf4f6;--ink:#20242a;--muted:#667085;--ok:#18794e;--err:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+main{max-width:980px;margin:24px auto;padding:0 16px 50px}
+header{background:linear-gradient(110deg,var(--b),var(--p));color:white;padding:25px 28px;border-radius:16px}
+h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px}header p{margin:0}
+section{background:white;padding:22px;border-radius:14px;margin:17px 0;box-shadow:0 2px 10px #17203312}
+h2{font-size:21px;color:var(--p);margin:0 0 6px}.sub{color:var(--muted);margin:0 0 15px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,300px);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f2}
+.item:last-child{border:0}.item label{font-weight:600}
+input,select{width:100%;padding:10px;border:1px solid #c8d0d8;border-radius:8px;font:inherit;background:white}
+button{border:0;border-radius:9px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.check{background:var(--p);color:white}.reset{background:#edf0f3;color:#303846}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.fb{font-weight:700;margin-top:12px}.ok{color:var(--ok)}.err{color:var(--err)}
+.example{background:var(--pale);border-left:4px solid #79b9c5;border-radius:8px;padding:12px 15px;margin:12px 0}
+.gridtable{width:100%;border-collapse:collapse;margin:12px 0}.gridtable td,.gridtable th{border:1px solid #d6e0e5;padding:8px;text-align:left}.gridtable th{background:#e5f0f3}
+.note{font-size:13px;color:var(--muted)}
+.paradigm-row{display:grid;grid-template-columns:1.2fr 1fr 1.5fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #edf0f2}
+.paradigm-row strong{font-weight:700}
+@media(max-width:620px){section{padding:16px}.item{grid-template-columns:1fr}.gridtable td,.gridtable th{font-size:14px;padding:6px}.paradigm-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><h1>Путешествия</h1><p>Интерактивный тренажёр · уровень А2 · лексика и грамматика</p></header>
+
+<section><h2>1. Соедините слова и определения</h2><p class="sub">Выберите подходящее определение.</p><div id="match"></div><div class="actions"><button class="check" onclick="check('match')">Проверить</button><button class="reset" onclick="reset('match')">Очистить</button></div><div class="fb" id="fb-match"></div></section>
+
+<section><h2>2. Выберите подходящее слово</h2><p class="sub">Выберите правильное слово или форму.</p><div id="lexchoice"></div><div class="actions"><button class="check" onclick="check('lexchoice')">Проверить</button><button class="reset" onclick="reset('lexchoice')">Очистить</button></div><div class="fb" id="fb-lexchoice"></div></section>
+
+<section><h2>3. Родительный падеж множественного числа</h2><p class="sub">Поставьте существительные в нужную форму.</p><div id="genitive"></div><div class="actions"><button class="check" onclick="check('genitive')">Проверить</button><button class="reset" onclick="reset('genitive')">Очистить</button></div><div class="fb" id="fb-genitive"></div></section>
+
+<section><h2>4. Напишите числа словами</h2><p class="sub">Образец: 3 000 туристов → три тысячи туристов.</p><div id="numbers"></div><div class="actions"><button class="check" onclick="check('numbers')">Проверить</button><button class="reset" onclick="reset('numbers')">Очистить</button></div><div class="fb" id="fb-numbers"></div><p class="note">Проверка принимает написание, указанное в образце ответа.</p></section>
+
+<section><h2>5. Образуйте сравнительную степень</h2><p class="sub">Напишите сравнительную форму прилагательного.</p><div id="comparatives"></div><div class="actions"><button class="check" onclick="check('comparatives')">Проверить</button><button class="reset" onclick="reset('comparatives')">Очистить</button></div><div class="fb" id="fb-comparatives"></div></section>
+
+<section><h2>6. Дополните предложения</h2><p class="sub">Используйте сравнительную степень.</p><div id="comparefill"></div><div class="actions"><button class="check" onclick="check('comparefill')">Проверить</button><button class="reset" onclick="reset('comparefill')">Очистить</button></div><div class="fb" id="fb-comparefill"></div></section>
+
+<section><h2>7. Составьте предложения</h2><p class="sub">Составьте полные предложения по опорным словам. Используйте сравнительную степень и конструкцию «чем» или родительный падеж.</p>
+<div class="example"><strong>Образец:</strong> самолёт / быстрый / поезд → Самолёт быстрее поезда.</div>
+<div id="sentbuild"></div><div class="actions"><button class="check" onclick="check('sentbuild')">Проверить</button><button class="reset" onclick="reset('sentbuild')">Очистить</button></div><div class="fb" id="fb-sentbuild"></div>
+<p class="note">Вводите полное предложение. Регистр букв и конечная точка не влияют на проверку.</p></section>
+
+<section><h2>8. Сравните города</h2><p class="sub">Используйте данные таблицы и выберите правильный ответ.</p>
+<table class="gridtable"><tr><th>Город</th><th>Население</th><th>Город</th><th>Население</th></tr>
+<tr><td>Санкт-Петербург</td><td>5 197 114</td><td>Нью-Йорк</td><td>8 405 533</td></tr>
+<tr><td>Москва</td><td>12 111 194</td><td>Лондон</td><td>8 674 837</td></tr>
+<tr><td>Пекин</td><td>21 150 000</td><td>Прага</td><td>1 286 000</td></tr>
+<tr><td>Токио</td><td>13 621 577</td><td>Стокгольм</td><td>911 989</td></tr></table>
+<div id="cityqs"></div><div class="actions"><button class="check" onclick="check('cityqs')">Проверить</button><button class="reset" onclick="reset('cityqs')">Очистить</button></div><div class="fb" id="fb-cityqs"></div></section>
+
+<section><h2>9. Одно слово — три формы</h2><p class="sub">Отработайте каждое существительное по модели.</p>
+<div class="example"><strong>1 музей</strong><br><strong>2, 3, 4 музея</strong><br><strong>много, мало, несколько музеев</strong></div>
+<div id="paradigm"></div><div class="actions"><button class="check" onclick="check('paradigm')">Проверить</button><button class="reset" onclick="reset('paradigm')">Очистить</button></div><div class="fb" id="fb-paradigm"></div></section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function field(ans,ph='Ваш ответ'){return `<input data-answer="${ans}" placeholder="${ph}">`}
+function rows(id,arr){$(id).innerHTML=arr.map((x,i)=>`<div class="item"><label>${i+1}. ${x[0]}</label>${field(x[1])}</div>`).join('')}
+function selects(id,arr){$(id).innerHTML=arr.map((x,i)=>`<div class="item"><label>${i+1}. ${x[0]}</label><select data-answer="${x[1]}"><option value="">Выберите ответ</option>${x.slice(1).map(v=>`<option value="${v}">${v}</option>`).join('')}</select></div>`).join('')}
+function norm(s){return(s||'').toLocaleLowerCase('ru').trim().replace(/[.,!?;:]/g,'').replace(/\s+/g,' ')}
+function check(id){
+ const box=$(id),els=[...box.querySelectorAll('[data-answer]')];let n=0;
+ els.forEach(e=>{let ok=norm(e.value)===norm(e.dataset.answer);e.style.borderColor=ok?'#18794e':e.value?'#b42318':'#c8d0d8';e.style.background=ok?'#effaf3':e.value?'#fff1f0':'white';if(ok)n++});
+ const f=$('fb-'+id);f.className='fb '+(n===els.length?'ok':'err');f.textContent=`Правильно: ${n} из ${els.length}.`+(n===els.length?' Отлично!':' Проверьте ответы, выделенные красным.');
+}
+function reset(id){
+ $(id).querySelectorAll('[data-answer]').forEach(e=>{e.value='';e.style.borderColor='#c8d0d8';e.style.background='white'});
+ const f=$('fb-'+id);f.textContent='';f.className='fb';
+}
+selects('match',[
+['Осматривать достопримечательности —','смотреть известные и интересные места','проводить время на солнце','жить в отеле'],
+['Загорать —','проводить время на солнце','учить иностранный язык','ездить на поезде'],
+['Останавливаться в гостинице —','жить несколько дней в отеле','смотреть музей','путешествовать пешком'],
+['Путешествовать за границей —','ездить в другие страны','оставаться дома','покупать билеты'],
+['Отдыхать на природе —','проводить время в лесу или у озера','жить в центре города','посещать рестораны'],
+['Изучать иностранный язык —','учить язык другой страны','загорать на пляже','летать на самолёте']
+]);
+selects('lexchoice',[
+['Мы любим … достопримечательности.','осматривать','останавливаться','загорать'],
+['Родители предпочитают … на поезде.','ездить','летать','загорать'],
+['На море мы … на пляже.','загораем','изучаем','осматриваем'],
+['Мы жили в маленькой … рядом с лесом.','палатке','отеле','достопримечательности'],
+['Мой брат хочет … китайский язык.','изучать','осматривать','останавливаться']
+]);
+rows('genitive',[
+['В этом городе много (музей).','музеев'],['В России несколько крупных (аэропорт).','аэропортов'],
+['В центре Москвы много (ресторан).','ресторанов'],['В нашем районе мало (гостиница).','гостиниц'],
+['В Европе много старинных (замок).','замков'],['В городе несколько больших (парк).','парков'],
+['В столице живёт пять миллионов (человек).','человек'],['В туристическом центре много (магазин).','магазинов'],
+['В этом регионе мало (озеро).','озёр'],['В городе несколько новых (здание).','зданий']
+]);
+rows('numbers',[
+['5 000 000 жителей','пять миллионов жителей'],['30 000 гостиниц','тридцать тысяч гостиниц'],
+['150 000 туристов','сто пятьдесят тысяч туристов'],['10 000 000 человек','десять миллионов человек'],
+['2 000 000 рублей','два миллиона рублей'],['5 500 000 пассажиров','пять миллионов пятьсот тысяч пассажиров']
+]);
+rows('comparatives',[
+['интересный →','интереснее'],['быстрый →','быстрее'],['медленный →','медленнее'],['красивый →','красивее'],
+['дешёвый →','дешевле'],['дорогой →','дороже'],['тихий →','тише'],['жаркий →','жарче'],
+['холодный →','холоднее'],['хороший →','лучше'],['плохой →','хуже'],['большой →','больше'],['маленький →','меньше']
+]);
+rows('comparefill',[
+['Москва … (большой), чем Прага.','больше'],['В Испании летом … (жаркий), чем в Польше.','жарче'],
+['Самолёт … (быстрый), чем поезд.','быстрее'],['На машине иногда … (удобный), чем на автобусе.','удобнее'],
+['Гостиница … (дорогой), чем палатка.','дороже'],['Этот ресторан … (хороший), чем тот.','лучше'],
+['В деревне … (тихий), чем в городе.','тише'],['Сегодня погода … (плохой), чем вчера.','хуже']
+]);
+
+// Задание 7: проверка полных предложений без учёта регистра и пунктуации.
+rows('sentbuild',[
+['самолёт / быстрый / поезд','самолёт быстрее поезда'],
+['Москва / большой / Прага','москва больше праги'],
+['летом / в Испании / жаркий / в Польше','летом в испании жарче чем в польше'],
+['жить в гостинице / удобный / жить в палатке','жить в гостинице удобнее чем жить в палатке'],
+['этот ресторан / хороший / тот ресторан','этот ресторан лучше того ресторана']
+]);
+
+// Задание 8: выбор ответа снимает проблему чрезмерно строгой проверки свободного текста.
+selects('cityqs',[
+['В каком городе живёт больше всего людей?','в Пекине','в Москве','в Токио'],
+['В каком городе живёт меньше всего людей?','в Стокгольме','в Праге','в Санкт-Петербурге'],
+['Где живёт больше людей: в Москве или в Лондоне?','в Москве','в Лондоне'],
+['Где живёт меньше людей: в Праге или в Стокгольме?','в Стокгольме','в Праге'],
+['В каких городах из таблицы живёт больше пяти миллионов человек?','во всех, кроме Праги и Стокгольма','только в Москве и Пекине','только в Нью-Йорке и Лондоне']
+]);
+
+// Задание 9: три формы каждого слова.
+const paradigms=[
+['музей','музея','музеев'],['город','города','городов'],['гостиница','гостиницы','гостиниц'],
+['ресторан','ресторана','ресторанов'],['турист','туриста','туристов'],['аэропорт','аэропорта','аэропортов'],
+['билет','билета','билетов'],['страна','страны','стран'],['парк','парка','парков'],
+['здание','здания','зданий'],['человек','человека','человек'],['пассажир','пассажира','пассажиров'],
+['озеро','озера','озёр'],['экскурсия','экскурсии','экскурсий'],['путешествие','путешествия','путешествий'],
+['достопримечательность','достопримечательности','достопримечательностей']
+];
+$('paradigm').innerHTML=paradigms.map((w,i)=>`<div class="paradigm-row"><strong>${i+1}. 1 ${w[0]}</strong><input data-answer="${w[1]}" placeholder="2, 3, 4 …"><input data-answer="${w[2]}" placeholder="много, мало, несколько …"></div>`).join('');
+</script>
+</body></html>
