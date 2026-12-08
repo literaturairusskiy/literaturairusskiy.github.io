@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Утренние дела: глаголы с -ся и без -ся</title>
+<style>
+  :root { --blue:#397fbd; --pale:#edf4fb; --green:#d9f0df; --red:#b64040; --ink:#24313d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f5f7fa; color:var(--ink); font:16px/1.5 Arial,sans-serif; }
+  main { max-width:900px; margin:28px auto; padding:0 16px 40px; }
+  header { background:white; border-radius:16px; padding:24px; box-shadow:0 2px 12px #20304012; }
+  h1 { margin:0 0 8px; font-size:clamp(24px,4vw,34px); color:#244e78; }
+  h2 { font-size:21px; margin:0 0 14px; color:#244e78; }
+  .lead { margin:0; color:#526170; }
+  .rule { margin-top:18px; padding:16px 18px; background:var(--pale); border-left:5px solid var(--blue); border-radius:10px; }
+  .rule p { margin:6px 0; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .pair div { background:white; border-radius:9px; padding:10px 12px; }
+  section { background:white; border-radius:16px; padding:22px; margin-top:18px; box-shadow:0 2px 12px #20304012; }
+  .task { padding:13px 0; border-bottom:1px solid #e8edf2; }
+  .task:last-child { border-bottom:0; }
+  .task p { margin:0 0 8px; }
+  label { display:block; margin:7px 0; cursor:pointer; }
+  input[type=text], select { font:inherit; border:1px solid #b9c5d1; border-radius:8px; padding:8px 10px; max-width:100%; background:white; }
+  input[type=text] { width:min(340px,100%); }
+  select { min-width:190px; }
+  .inline { display:inline-block; margin:3px 4px; }
+  .feedback { font-size:14px; margin-top:6px; min-height:20px; }
+  .correct { color:#197342; font-weight:bold; }
+  .incorrect { color:var(--red); font-weight:bold; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  button { border:0; border-radius:9px; padding:11px 18px; font: bold 15px Arial,sans-serif; cursor:pointer; }
+  .check { background:var(--blue); color:white; }
+  .reset { background:#e9edf2; color:#334454; }
+  #result { margin-top:16px; padding:14px 16px; border-radius:10px; background:#f0f5fa; font-weight:bold; display:none; }
+  .hint { color:#667482; font-size:14px; }
+  .wordbank { background:#f7f9fb; border-radius:9px; padding:10px 13px; margin:8px 0 12px; }
+  @media(max-width:600px) { .pair { grid-template-columns:1fr; } section,header { padding:17px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Утренние дела: глаголы с -ся и без -ся</h1>
+  <p class="lead">Уровень A2 </p>
+  <div class="rule">
+    <strong>Как выбрать глагол?</strong>
+    <div class="pair">
+      <div><strong>С -ся</strong><br>Человек делает действие с собой.<br><em>Я умываюсь. Он одевается.</em></div>
+      <div><strong>Без -ся</strong><br>Человек делает действие с другим человеком или предметом.<br><em>Мама умывает ребёнка. Я чищу зубы.</em></div>
+</header>
+
+<section id="ex1">
+  <h2>1. Выберите правильный глагол</h2>
+  <p class="hint">Выберите вариант, который подходит по смыслу.</p>
+  <div class="task" data-answer="умываюсь"><p>1. Утром я встаю и __________.</p><label><input type="radio" name="q1" value="умываюсь"> умываюсь</label><label><input type="radio" name="q1" value="умываю"> умываю</label></div>
+  <div class="task" data-answer="умывает"><p>2. Мама __________ маленького ребёнка.</p><label><input type="radio" name="q2" value="умывается"> умывается</label><label><input type="radio" name="q2" value="умывает"> умывает</label></div>
+  <div class="task" data-answer="одевается"><p>3. После душа Антон __________ и идёт на работу.</p><label><input type="radio" name="q3" value="одевает"> одевает</label><label><input type="radio" name="q3" value="одевается"> одевается</label></div>
+  <div class="task" data-answer="одевает"><p>4. Перед прогулкой папа __________ сына.</p><label><input type="radio" name="q4" value="одевается"> одевается</label><label><input type="radio" name="q4" value="одевает"> одевает</label></div>
+  <div class="task" data-answer="мою"><p>5. Я __________ чашку после завтрака.</p><label><input type="radio" name="q5" value="моюсь"> моюсь</label><label><input type="radio" name="q5" value="мою"> мою</label></div>
+</section>
+
+<section id="ex2">
+  <h2>2. Вставьте глагол в правильной форме</h2>
+  <p class="hint">Напишите одно слово. Используйте глаголы с -ся или без -ся.</p>
+  <div class="wordbank"><strong>Глаголы:</strong> просыпаться · причёсываться · расчёсывать · бриться · брить · краситься · красить · собираться · собирать</div>
+  <div class="task" data-answers="просыпаюсь"><p>1. Обычно я __________ в семь часов.</p><input type="text" aria-label="Ответ 1"><div class="feedback"></div></div>
+  <div class="task" data-answers="причёсывается|расчёсывается"><p>2. После душа она сушит волосы феном и _________. </p><input type="text" aria-label="Ответ 2"><div class="feedback"></div></div>
+  <div class="task" data-answers="расчёсывает|расчесывет"><p>3. Мама каждое утро __________ волосы дочери.</p><input type="text" aria-label="Ответ 3"><div class="feedback"></div></div>
+  <div class="task" data-answers="бреется"><p>4. Мой папа каждое утро __________.</p><input type="text" aria-label="Ответ 4"><div class="feedback"></div></div>
+  <div class="task" data-answers="краситься"><p>5. Обычно я делаю макияж, но сегодня я не буду __________: у меня нет времени.</p><input type="text" aria-label="Ответ 6"><div class="feedback"></div></div>
+  <div class="task" data-answers="красит"><p>7. Рабочий __________ стены в комнате.</p><input type="text" aria-label="Ответ 7"><div class="feedback"></div></div>
+  <div class="task" data-answers="собираюсь"><p>8. Я долго __________ на работу: я долго одеваюсь и крашусь.</p><input type="text" aria-label="Ответ 8"><div class="feedback"></div></div>
+  <div class="task" data-answers="собирает"><p>9. Мама __________ вещи ребёнка в поездку.</p><input type="text" aria-label="Ответ 9"><div class="feedback"></div></div>
+</section>
+
+<section id="ex4">
+  <h2>3. Найдите и исправьте ошибку</h2>
+  <p class="hint">Перепишите предложение правильно. Можно изменить глагол.</p>
+  <div class="task" data-answers="я мою чашку|я мою чашку."><p>1. Я моюсь чашку.</p><input type="text" placeholder="Напишите правильное предложение"><div class="feedback"></div></div>
+  <div class="task" data-answers="мама одевает ребёнка|мама одевает ребенка|мама одевает ребёнка."><p>2. Мама одевается ребёнка.</p><input type="text" placeholder="Напишите правильное предложение"><div class="feedback"></div></div>
+  <div class="task" data-answers="я чищу зубы|я чищу зубы."><p>3. Я чищусь зубы.</p><input type="text" placeholder="Напишите правильное предложение"><div class="feedback"></div></div>
+  <div class="task" data-answers="он бреется|он бреется."><p>4. Он бреет утром.</p><input type="text" placeholder="Напишите правильное предложение"><div class="feedback"></div></div>
+</section>
+
+<section id="ex5">
+  <h2>4. Что вы делаете утром?</h2>
+  <p>Дополните предложения о себе. Здесь нет одного правильного ответа — используйте подходящую форму.</p>
+  <div class="task"><p>1. Обычно я просыпаюсь в…</p><input type="text" placeholder="Например: в семь часов"></div>
+  <div class="task"><p>2. После того как я просыпаюсь, я…</p><input type="text" placeholder="Напишите продолжение"></div>
+  <div class="task"><p>3. Перед работой / учёбой я…</p><input type="text" placeholder="Напишите продолжение"></div>
+  <div class="task"><p>4. Дома я обычно …</p><input type="text" placeholder="Напишите продолжение"></div>
+  <p class="hint">Это задание для самостоятельной практики: ответы не оцениваются автоматически.</p>
+</section>
+
+<div class="actions">
+  <button class="check" onclick="checkAll()">Проверить ответы</button>
+  <button class="reset" onclick="resetAll()">Начать заново</button>
+</div>
+<div id="result" role="status" aria-live="polite"></div>
+</main>
+<script>
+function norm(s) {
+  return s.toLocaleLowerCase('ru').replace(/[ё]/g,'е').replace(/[.!?]/g,'').replace(/\s+/g,' ').trim();
+}
+function checkAll() {
+  let total = 0, right = 0;
+  document.querySelectorAll('#ex1 .task').forEach((task, i) => {
+    total++;
+    const chosen = task.querySelector('input[type=radio]:checked');
+    const ok = chosen && chosen.value === task.dataset.answer;
+    if (ok) right++;
+    showFeedback(task, ok, task.dataset.answer);
+  });
+  document.querySelectorAll('#ex2 .task').forEach(task => {
+    total++;
+    const value = norm(task.querySelector('input').value);
+    const answers = task.dataset.answers.split('|').map(norm);
+    const ok = answers.includes(value);
+    if (ok) right++;
+    showFeedback(task, ok, task.dataset.answers.split('|')[0]);
+  });
+  document.querySelectorAll('#ex3 select').forEach(sel => {
+    total++;
+    const ok = sel.value === sel.dataset.correct;
+    if (ok) right++;
+    showFeedback(sel.parentElement, ok, sel.dataset.correct);
+  });
+  document.querySelectorAll('#ex4 .task').forEach(task => {
+    total++;
+    const value = norm(task.querySelector('input').value);
+    const answers = task.dataset.answers.split('|').map(norm);
+    const ok = answers.includes(value);
+    if (ok) right++;
+    showFeedback(task, ok, task.dataset.answers.split('|')[0]);
+  });
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+  result.textContent = `Ваш результат: ${right} из ${total}. ${right === total ? 'Отлично! Все ответы правильные.' : 'Посмотрите комментарии к заданиям и попробуйте ещё раз.'}`;
+  result.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function showFeedback(container, ok, answer) {
+  let fb = container.querySelector('.feedback');
+  if (!fb) { fb = document.createElement('div'); fb.className='feedback'; container.appendChild(fb); }
+  fb.className = 'feedback ' + (ok ? 'correct' : 'incorrect');
+  fb.textContent = ok ? '✓ Правильно' : `✗ Проверьте ответ. Правильный вариант: ${answer}`;
+}
+function resetAll() {
+  document.querySelectorAll('input').forEach(el => {
+    if (el.type === 'radio') el.checked = false;
+    else el.value = '';
+  });
+  document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+  document.querySelectorAll('.feedback').forEach(el => el.textContent = '');
+  const result = document.getElementById('result');
+  result.style.display = 'none';
+  result.textContent = '';
+}
+</script>
+</body>
+</html>
