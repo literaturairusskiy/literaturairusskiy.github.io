@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новогодние приключения — Мария Пышечкина</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Marck+Script&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: 'Nunito', Arial, sans-serif;
+    background: linear-gradient(180deg,#e7f3fa,#f8fbfd,#e3eff5);
+    color: #304657;
+}
+
+.container { max-width: 800px; margin: auto; }
+
+.header {
+    text-align: center;
+    background: linear-gradient(135deg,#174d46,#267568);
+    color: white;
+    padding: 35px 20px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px #b5cbd0;
+}
+
+.header h1 { font-size: 30px; margin: 12px 0; }
+.header p { font-size: 17px; }
+.snow { font-size: 27px; letter-spacing: 12px; }
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px rgba(50,80,100,.10);
+    border-left: 6px solid #5b9c91;
+}
+
+h2 { color: #267568; margin-top: 0; font-size: 22px; }
+p { line-height: 1.65; }
+
+.reading {
+    background: #edf6f3;
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.reading a {
+    display: inline-block;
+    background: #267568;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.reading a:hover { background: #174d46; }
+
+.question {
+    margin: 20px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #d5e2e7;
+}
+
+.question p { font-weight: 800; margin-bottom: 10px; }
+
+.option {
+    display: block;
+    padding: 9px 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.option:hover { background: #edf6f3; }
+
+.option input {
+    accent-color: #267568;
+    margin-right: 9px;
+}
+
+.correct {
+    background: #e2f5e9 !important;
+    color: #23643b;
+}
+
+.wrong {
+    background: #ffe8e8 !important;
+    color: #a52e38;
+}
+
+.feedback {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 7px 0;
+}
+
+.check-btn {
+    display: block;
+    margin: 22px auto 10px;
+    background: #267568;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.check-btn:hover { background: #174d46; }
+
+.reset-btn {
+    display: block;
+    margin: 10px auto;
+    background: #e9f0f2;
+    color: #45636d;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 15px;
+    background: #edf6f3;
+    line-height: 1.7;
+}
+
+.sequence {
+    padding-left: 28px;
+    line-height: 1.8;
+}
+
+.sequence li {
+    padding: 8px 5px;
+    margin-bottom: 8px;
+}
+
+.sequence input {
+    width: 48px;
+    padding: 7px;
+    margin-left: 8px;
+    border: 1px solid #b9c9c9;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 16px;
+    outline-color: #267568;
+}
+
+.letter {
+    position: relative;
+    background-color: #fffefa;
+    border: 1px solid #e6d9bb;
+    border-radius: 12px;
+    padding: 18px 16px 20px 45px;
+    overflow: hidden;
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 32px;
+    width: 2px;
+    background: #e58b8b;
+}
+
+.letter-template {
+    font-family: 'Marck Script', cursive;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.9;
+    color: #263d50;
+}
+
+.letter-template p {
+    margin: 0;
+    min-height: 48px;
+}
+
+.letter-input {
+    font-family: 'Marck Script', cursive;
+    font-style: italic;
+    font-size: 23px;
+    color: #263d50;
+    border: none;
+    border-bottom: 1px dotted #647c87;
+    background: transparent;
+    outline: none;
+    width: 125px;
+    min-width: 50px;
+    padding: 2px;
+}
+
+.letter-input:focus {
+    border-bottom: 2px solid #267568;
+    background: #f0f8f5;
+}
+
+.letter-input.long { width: 190px; }
+.letter-input.medium { width: 145px; }
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #64818c;
+    font-size: 15px;
+}
+
+.footer .author {
+    font-size: 13px;
+    color: #879ba3;
+    margin-bottom: 12px;
+}
+
+@media(max-width:500px) {
+    .letter-template { font-size: 21px; }
+    .letter-input { font-size: 20px; width: 90px; }
+    .letter-input.long { width: 135px; }
+    .card { padding: 18px; }
+    .header h1 { font-size: 25px; }
+}
+
+@media print {
+    body { background: white; padding: 0; }
+    .card { box-shadow: none; break-inside: avoid; }
+    .check-btn, .reset-btn, .reading a { display: none; }
+    .letter-input { border-bottom: 1px solid #888; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+    <div class="snow">❄️ ❄️ ❄️</div>
+    <h1>🎄 Новогодние приключения!</h1>
+    <div class="snow">⭐ 🎁 ⭐</div>
+</header>
+
+<!-- ЧТЕНИЕ -->
+<section class="card">
+<h2>📖 Прочитайте сказку!</h2>
+
+<p>
+Прочитайте сказку Владимира Сутеева
+<strong>«Ёлка»</strong>.
+</p>
+
+<div class="reading">
+    <div style="font-size:45px;">🎄</div>
+    <p>Узнайте, как Снеговик и его друзья спасли Новый год!</p>
+    <a href="https://nukadeti.ru/print/742?h=d5a3190a36e0b011fb79ffbfb4787646"
+       target="_blank">
+       📖 Читать сказку «Ёлка»
+    </a>
+</div>
+</section>
+
+<!-- ЗАДАНИЕ 1 -->
+<section class="card" id="task1">
+<h2>🎁 Задание 1. Проверь, как ты понял сказку!</h2>
+<p>Выбери один правильный ответ.</p>
+
+<div class="question" data-answer="1">
+<p>1. Какой праздник скоро должен был наступить?</p>
+<label class="option"><input type="radio" name="q1" value="0"> День рождения</label>
+<label class="option"><input type="radio" name="q1" value="1"> Новый год</label>
+<label class="option"><input type="radio" name="q1" value="2"> Рождество</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="2">
+<p>2. Что попросили дети у Деда Мороза?</p>
+<label class="option"><input type="radio" name="q2" value="0"> Подарки</label>
+<label class="option"><input type="radio" name="q2" value="1"> Снеговика</label>
+<label class="option"><input type="radio" name="q2" value="2"> Ёлку</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="0">
+<p>3. Кто помогал Снеговику искать дорогу?</p>
+<label class="option"><input type="radio" name="q3" value="0"> Бобик</label>
+<label class="option"><input type="radio" name="q3" value="1"> Волк</label>
+<label class="option"><input type="radio" name="q3" value="2"> Медведь</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="1">
+<p>4. Кто гнался за Зайцем?</p>
+<label class="option"><input type="radio" name="q4" value="0"> Волк</label>
+<label class="option"><input type="radio" name="q4" value="1"> Лиса</label>
+<label class="option"><input type="radio" name="q4" value="2"> Сорока</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="1">
+<p>5. Почему Снеговик рассыпался?</p>
+<label class="option"><input type="radio" name="q5" value="0"> Начался дождь</label>
+<label class="option"><input type="radio" name="q5" value="1"> Поднялась метель</label>
+<label class="option"><input type="radio" name="q5" value="2"> Наступила весна</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="1">
+<p>6. Кто помог снова слепить Снеговика?</p>
+<label class="option"><input type="radio" name="q6" value="0"> Дети</label>
+<label class="option"><input type="radio" name="q6" value="1"> Зайцы и белки</label>
+<label class="option"><input type="radio" name="q6" value="2"> Дед Мороз</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="0">
+<p>7. Кто вернул письмо Снеговику?</p>
+<label class="option"><input type="radio" name="q7" value="0"> Сорока</label>
+<label class="option"><input type="radio" name="q7" value="1"> Бобик</label>
+<label class="option"><input type="radio" name="q7" value="2"> Медведь</label>
+<div class="feedback"></div>
+</div>
+
+<div class="question" data-answer="1">
+<p>8. Что Дед Мороз дал Снеговику?</p>
+<label class="option"><input type="radio" name="q8" value="0"> Волшебную палочку</label>
+<label class="option"><input type="radio" name="q8" value="1"> Свои сани</label>
+<label class="option"><input type="radio" name="q8" value="2"> Мешок подарков</label>
+<div class="feedback"></div>
+</div>
+
+<button class="check-btn" onclick="checkQuiz()">
+🎁 Проверить ответы
+</button>
+
+<div id="quizResult" class="result"></div>
+
+<button class="reset-btn" onclick="resetQuiz()">
+↻ Попробовать ещё раз
+</button>
+</section>
+
+<!-- ЗАДАНИЕ 2 -->
+<section class="card" id="task2">
+<h2>❄️ Задание 2. Восстанови последовательность!</h2>
+
+<p>
+Расставь события сказки по порядку.
+Напиши цифры от 1 до 8 в пустых окошках.
+</p>
+
+<ol class="sequence" id="sequence">
+
+<li>
+Лиса нашла письмо на снегу.
+<input type="text" inputmode="numeric" maxlength="1" data-answer="4">
+</li>
+
+<li>
+Дети слепили Снеговика.
+<input type="text" inputmode="numeric" maxlength="1" data-answer="1">
+</li>
+
+<li>
+Дед Мороз дал Снеговику свои сани.
+<input type="text" inputmode="numeric" maxlength="1" data-answer="7">
+</li>
+
+<li>
+Снеговик и Бобик отправились в лес.
+<input type="text" inputmode="numeric" maxlength="1" data-answer="2">
+</li>
+
+<li>
+Зайцы и белки снова слепили Снеговика.
+<input type="text" inputmode="numeric" maxlength="1" data-answer="5">
+</li>
+
+<li>
+Снеговик рассыпался во время метели.
+<input type="text" inputmode="numeric" maxlength="1" data-answer="3">
+</li>
+
+<li>
+Сорока принесла письмо.
+<input type="text" inputmode="numeric" maxlength="1" data-answer="6">
+</li>
+
+<li>
+Снеговик вернулся к детям с ёлкой.
+<input type="text" inputmode="numeric" maxlength="1" data-answer="8">
+</li>
+
+</ol>
+
+<button class="check-btn" onclick="checkSequence()">
+❄️ Проверить последовательность
+</button>
+
+<div id="sequenceResult" class="result"></div>
+
+<button class="reset-btn" onclick="resetSequence()">
+↻ Попробовать ещё раз
+</button>
+</section>
+
+<!-- ЗАДАНИЕ 3 -->
+<section class="card" id="task3">
+<h2>💌 Задание 3. Напиши письмо Дедушке Морозу!</h2>
+
+<p>
+Представь, что скоро Новый год.
+Заполни письмо: расскажи о себе, своих желаниях и мечтах!
+</p>
+
+<div class="letter">
+<div class="letter-template">
+
+<p>Дорогой Дедушка Мороз!</p>
+
+<p>
+Меня зовут
+<input class="letter-input medium" type="text" aria-label="Имя"/>.
+Мне
+<input class="letter-input" type="text" aria-label="Возраст"/>
+лет.
+</p>
+
+<p>
+Я живу
+<input class="letter-input long" type="text" aria-label="Где живу"/>.
+</p>
+
+<p>
+В этом году я
+<input class="letter-input long" type="text" aria-label="Что делал в этом году"/>.
+</p>
+
+<p>
+Зимой я люблю
+<input class="letter-input long" type="text" aria-label="Что люблю зимой"/>.
+</p>
+
+<p>
+На Новый год я хочу получить
+<input class="letter-input long" type="text" aria-label="Подарок"/>,
+</p>
+
+<p>
+потому что
+<input class="letter-input long" type="text" aria-label="Почему хочу подарок"/>.
+</p>
+
+<p>
+Я мечтаю о
+<input class="letter-input long" type="text" aria-label="Мечта"/>.
+</p>
+
+<p>
+Я желаю тебе
+<input class="letter-input long" type="text" aria-label="Пожелание"/>.
+</p>
+
+<p>
+Спасибо тебе за
+<input class="letter-input long" type="text" aria-label="Благодарность"/>.
+</p>
+
+<p>С Новым годом!</p>
+
+<p>Твой друг / Твоя подруга,</p>
+
+<p>
+<input class="letter-input medium" type="text" aria-label="Подпись"/>
+</p>
+
+</div>
+</div>
+
+<button class="check-btn" onclick="window.print()">
+🖨️ Распечатать письмо
+</button>
+
+<p style="text-align:center;color:#b14c55;font-weight:bold;">
+⭐ Не забудь поздравить Дедушку Мороза! ⭐
+</p>
+</section>
+
+<footer class="footer">
+    <div class="author">© Разработка Марии Пышечкиной</div>
+    🎄 Пусть Новый год будет волшебным! 🎄
+    <p>❄️ ⭐ 🎁 ⭐ ❄️</p>
+</footer>
+
+</div>
+
+<script>
+
+// ЗАДАНИЕ 1 — ПРОВЕРКА ТЕСТА
+
+function checkQuiz() {
+    const questions = document.querySelectorAll(
+        '#task1 .question'
+    );
+
+    let score = 0;
+    let answered = 0;
+
+    questions.forEach(question => {
+        const correct = question.dataset.answer;
+        const options = question.querySelectorAll('input');
+        const feedback = question.querySelector('.feedback');
+
+        options.forEach(option => {
+            const label = option.parentElement;
+            label.classList.remove('correct', 'wrong');
+
+            if (option.checked) {
+                answered++;
+
+                if (option.value === correct) {
+                    score++;
+                } else {
+                    label.classList.add('wrong');
+                }
+            }
+
+            if (option.value === correct) {
+                label.classList.add('correct');
+            }
+        });
+
+        const selected = question.querySelector('input:checked');
+
+        if (!selected) {
+            feedback.textContent = 'Не забудь выбрать ответ!';
+            feedback.style.color = '#b87942';
+        } else if (selected.value === correct) {
+            feedback.textContent = '✓ Правильно!';
+            feedback.style.color = '#267568';
+        } else {
+            feedback.textContent = '✗ Попробуй ещё раз!';
+            feedback.style.color = '#b14c55';
+        }
+    });
+
+    const result = document.getElementById('quizResult');
+    result.style.display = 'block';
+
+    if (answered < 8) {
+        result.innerHTML =
+            `Ты ответил на ${answered} из 8 вопросов.<br>` +
+            `Правильных ответов: ${score}.<br>` +
+            'Ответь на остальные вопросы!';
+    } else {
+        result.innerHTML =
+            `🎁 Твой результат: ${score} из 8!<br>` +
+            (score === 8
+                ? '🏆 Превосходно! Ты отлично знаешь сказку!'
+                : score >= 5
+                    ? '⭐ Очень хорошо! Ты молодец!'
+                    : '❄️ Попробуй ещё раз! У тебя получится!');
+    }
+}
+
+function resetQuiz() {
+    document.querySelectorAll('#task1 input').forEach(input => {
+        input.checked = false;
+        input.parentElement.classList.remove('correct', 'wrong');
+    });
+
+    document.querySelectorAll('#task1 .feedback').forEach(el => {
+        el.textContent = '';
+    });
+
+    document.getElementById('quizResult').style.display = 'none';
+}
+
+// ЗАДАНИЕ 2 — ПОСЛЕДОВАТЕЛЬНОСТЬ
+
+function checkSequence() {
+    const fields = document.querySelectorAll(
+        '#sequence input'
+    );
+
+    let score = 0;
+    let filled = 0;
+
+    fields.forEach(field => {
+        const answer = field.value.trim();
+        const correct = field.dataset.answer;
+
+        field.classList.remove('correct', 'wrong');
+
+        if (answer !== '') {
+            filled++;
+        }
+
+        if (answer === correct) {
+            score++;
+            field.classList.add('correct');
+        } else if (answer !== '') {
+            field.classList.add('wrong');
+        }
+    });
+
+    const result = document.getElementById('sequenceResult');
+    result.style.display = 'block';
+
+    if (filled < 8) {
+        result.innerHTML =
+            `Заполнено: ${filled} из 8.<br>` +
+            `Правильных ответов: ${score}.<br>` +
+            'Заполни все окошки!';
+    } else {
+        result.innerHTML =
+            `❄️ Твой результат: ${score} из 8!<br>` +
+            (score === 8
+                ? '🏆 Молодец! Ты отлично знаешь сказку!'
+                : '⭐ Зелёным отмечены правильные ответы. Исправь ошибки!');
+    }
+}
+
+function resetSequence() {
+    document.querySelectorAll('#sequence input').forEach(field => {
+        field.value = '';
+        field.classList.remove('correct', 'wrong');
+    });
+
+    document.getElementById('sequenceResult').style.display = 'none';
+}
+
+</script>
+
+</body>
+</html>
